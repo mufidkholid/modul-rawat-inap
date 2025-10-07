@@ -1,0 +1,58 @@
+import { Patient } from "@/types";
+
+export const mockPatients: Patient[] = [
+  {
+    id: "1",
+    nama: "Budi Santoso",
+    nik: "1234567890123456",
+    diagnosa: "Demam Berdarah",
+    tanggalMasuk: "2025-10-01",
+    dokter: "dr. Mufid",
+    ruangan: "301B",
+  },
+  {
+    id: "2",
+    nama: "Siti Aminah",
+    nik: "6543210987654321",
+    diagnosa: "Pilek",
+    tanggalMasuk: "2025-10-02",
+    dokter: "dr. Yayah",
+    ruangan: "301A",
+  },
+  {
+    id: "3",
+    nama: "Andi Wijaya",
+    nik: "9876543210987654",
+    diagnosa: "Flu",
+    tanggalMasuk: "2025-10-03",
+    dokter: "dr. Mufid",
+    ruangan: "301B",
+  },
+  {
+    id: "4",
+    nama: "Dewi Lestari",
+    nik: "5678901234567890",
+    diagnosa: "Pilek",
+    tanggalMasuk: "2025-10-04",
+    dokter: "dr. Yayah",
+    ruangan: "301A",
+  },
+  {
+    id: "5",
+    nama: "Rina Kurnia",
+    nik: "3456789012345678",
+    diagnosa: "Flu",
+    tanggalMasuk: "2025-10-05",
+    dokter: "dr. Mufid",
+    ruangan: "301B",
+  },
+  {
+    id: "6",
+    nama: "Agus Salim",
+    nik: "7890123456789012",
+    diagnosa: "Demam Berdarah",
+    tanggalMasuk: "2025-10-06",
+    dokter: "dr. Yayah",
+    ruangan: "301A",
+  },
+];
