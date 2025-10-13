@@ -9,7 +9,7 @@ import { usePatients } from "@/hooks/usePatients";
 
 interface PatientFormData {
   nama: string;
-  nik: string;
+  nik: number | "";
   diagnosa: string;
   tanggalMasuk: string;
   dokter: string;
@@ -25,28 +25,35 @@ export default function NewPatientPage() {
     dokter: "",
     ruangan: "",
   });
+
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const router = useRouter();
-
   const { addPatient } = usePatients();
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    if (!form.nama) newErrors.nama = "Nama wajib diisi";
-    if (!form.nik) newErrors.nik = "NIK wajib diisi";
-    else if (form.nik.length !== 16) newErrors.nik = "NIK harus 16 digit";
-    if (!form.diagnosa) newErrors.diagnosa = "Diagnosa wajib diisi";
+    if (!form.nama.trim()) newErrors.nama = "Nama wajib diisi";
+    if (form.nik === "") newErrors.nik = "NIK wajib diisi";
+    else if (String(form.nik).length !== 16) newErrors.nik = "NIK harus 16 digit angka";
+    if (!form.diagnosa.trim()) newErrors.diagnosa = "Diagnosa wajib diisi";
     if (!form.tanggalMasuk) newErrors.tanggalMasuk = "Tanggal masuk wajib diisi";
-    if (!form.dokter) newErrors.dokter = "Dokter wajib diisi";
-    if (!form.ruangan) newErrors.ruangan = "Ruangan wajib diisi";
+    if (!form.dokter.trim()) newErrors.dokter = "Dokter wajib diisi";
+    if (!form.ruangan.trim()) newErrors.ruangan = "Ruangan wajib diisi";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === "nik") {
+      const numericValue = value.replace(/\D/g, ""); // hapus karakter non-angka
+      setForm((prev) => ({ ...prev, nik: numericValue === "" ? "" : Number(numericValue) }));
+    } else {
+      setForm((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -55,11 +62,13 @@ export default function NewPatientPage() {
 
     setLoading(true);
     setTimeout(() => {
-      addPatient(form);
+      addPatient({
+        ...form,
+        nik: String(form.nik),
+      });
 
       setLoading(false);
       setSuccess(true);
-
       setForm({
         nama: "",
         nik: "",
@@ -67,9 +76,8 @@ export default function NewPatientPage() {
         tanggalMasuk: "",
         dokter: "",
         ruangan: "",
-      }); 
+      });
 
-      // Redirect ke daftar pasien
       setTimeout(() => router.push("/pasien"), 1000);
     }, 800);
   };
@@ -82,7 +90,6 @@ export default function NewPatientPage() {
         {success && <div className="mb-4 p-3 bg-green-100 text-green-700 rounded-md">✅ Pasien berhasil ditambahkan! Mengalihkan ke daftar...</div>}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Semua field tetap sama seperti punyamu */}
           <div>
             <label className="block text-sm font-medium mb-1">Nama</label>
             <Input name="nama" value={form.nama} onChange={handleChange} placeholder="Nama pasien" />
@@ -91,7 +98,7 @@ export default function NewPatientPage() {
 
           <div>
             <label className="block text-sm font-medium mb-1">NIK</label>
-            <Input name="nik" value={form.nik} onChange={handleChange} placeholder="16 digit NIK" maxLength={16} />
+            <Input name="nik" value={form.nik} onChange={handleChange} placeholder="16 digit NIK" inputMode="numeric" maxLength={16} />
             {errors.nik && <p className="text-red-500 text-sm">{errors.nik}</p>}
           </div>
 
